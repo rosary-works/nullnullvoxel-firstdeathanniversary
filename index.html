@@ -3,14 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#050507">
+<meta name="theme-color" content="#06050f">
+<title>ゆらぎの鼓動</title>
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="ﾇﾙﾇﾙの鼓動遺影">
-<title>ﾇﾙﾇﾙの鼓動遺影</title>
+<meta name="apple-mobile-web-app-title" content="ゆらぎの鼓動">
+<meta name="application-name" content="ゆらぎの鼓動">
 <style>
   :root { --fg:#ecebe8; --dim:#8d8c93; --glass:rgba(12,12,16,.66); --line:rgba(255,255,255,.09); --acc:#ffb35c; --rec:#ff5a5a; }
   * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
@@ -47,7 +48,7 @@
     font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP","Noto Serif CJK JP",serif; }
   #mark b { font-weight:600; font-size:1.7em; letter-spacing:.12em; color:rgba(255,255,255,.78);
     padding-left:.47em; border-left:1px solid rgba(255,179,92,.55); }
-  #mark i { font-style:normal; font-size:1em; letter-spacing:.2em; color:rgba(255,255,255,.38); padding-top:2.2em; }
+  #mark i { font-style:normal; font-size:1em; letter-spacing:.2em; color:rgba(255,255,255,.6); padding-top:2.2em; }
   #mark.away { opacity:0; }
   #mark .tcy { text-combine-upright:all; -webkit-text-combine:horizontal; font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif; letter-spacing:0; }
 
@@ -119,7 +120,7 @@
 <body>
 <canvas id="c"></canvas>
 
-<div id="mark"><b><span class="tcy">ﾇﾙ</span><span class="tcy">ﾇﾙ</span>の鼓動</b><i>非公式ファンアート</i></div>
+<div id="mark"><b>ゆらぎの鼓動</b><i>非公式ファンアート</i></div>
 
 <nav id="dock">
   <button class="ib on" id="bVox" style="display:none"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="2"/><circle cx="12" cy="12" r="4"/><path d="M3.5 3.5l5.2 5.2M20.5 3.5l-5.2 5.2M3.5 20.5l5.2-5.2M20.5 20.5l-5.2-5.2"/></svg><span>ボクセル</span></button>
@@ -1313,7 +1314,7 @@ $("bRec").onclick=()=>{
     const ext = (mr.mimeType||type).includes("mp4")?"mp4":"webm";
     const blob=new Blob(chunks,{type:mr.mimeType||type});
     const d=new Date(), pad=n=>String(n).padStart(2,"0");
-    const name=`nurunuru-kodou-${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}-${pad(d.getHours())}${pad(d.getMinutes())}.${ext}`;
+    const name=`yuragi-kodou-${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}-${pad(d.getHours())}${pad(d.getMinutes())}.${ext}`;
     try {
       const dl = window.claude?.use ? await window.claude.use("downloads") : null;
       if (dl) { try { await dl.save({ filename:name, data:blob }); toast("保存しました"); } catch(e){ toast(e?.code==="declined"?"保存をキャンセルしました":"保存できませんでした"); } return; }
@@ -1432,8 +1433,6 @@ function frame(now){
 }
 resize(); requestAnimationFrame(frame);
 </script>
-<script>
-if ("serviceWorker" in navigator && location.protocol === "https:") { addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(()=>{})); }
-</script>
+<script>if("serviceWorker" in navigator) addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
 </body>
 </html>
